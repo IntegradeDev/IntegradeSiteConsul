@@ -1,11 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { HashRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Routes, Route, NavLink, Outlet } from 'react-router-dom';
 
 import BrandLogo from './components/BrandLogo.jsx';
 import SafeBoundary from './components/SafeBoundary.jsx';
 import { pickPage } from './lib/pickPage.js';
 import { EMPRESA } from './data/empresa.js';
+import { SITE } from './site.config.js';
 import WhatsAppButton from './components/WhatsAppButton.jsx';
+import RedesSociais from './components/RedesSociais.jsx';
+import HeadManager from './seo/HeadManager.jsx';
+import NotFound from './pages/NotFound.jsx';
+import BlogIndex from './pages/BlogIndex.jsx';
+import BlogPost from './pages/BlogPost.jsx';
+import LandingPage, { LandingLayout } from './landing/LandingPage.jsx';
+import { LANDINGS } from './landing/paginas.js';
+import { postsPublicados } from './blog/posts.js';
 
 /* Páginas resolvidas de forma tolerante: aceita `export default` ou
    `export function Nome()`. Se uma página não resolver, a rota mostra um
@@ -38,17 +47,7 @@ const NAV = [
   { to: '/contato', label: 'Contato' },
 ];
 
-const TITLES = {
-  '/': 'Controle Patrimonial e Avaliações | Integrade Consulting',
-  '/sobre': 'Sobre a Integrade Consulting | Controle Patrimonial',
-  '/servicos': 'Serviços de Controle Patrimonial | Integrade Consulting',
-  '/solucoes': 'Controle Patrimonial e Avaliações | Integrade Consulting',
-  '/clientes': 'Clientes | Integrade Consulting',
-  '/tecnologias': 'Identificação de Ativos — RFID, QR-Code e Código de Barras | Integrade Consulting',
-  '/contato': 'Fale com um especialista | Integrade Consulting',
-  '/privacidade': 'Política de Privacidade | Integrade Consulting',
-  '/calculadora-depreciacao': 'Calculadora de depreciação grátis | Integrade Consulting',
-};
+/* Títulos, descriptions e canonical de cada rota: src/seo/meta.js */
 
 const linkBase =
   'inline-flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B4F8F] focus-visible:ring-offset-2';
@@ -203,8 +202,13 @@ function Footer() {
           <BrandLogo variant="white" className="h-9 w-auto max-w-[220px]" />
           <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400">
             Controle patrimonial, avaliações de bens móveis e imóveis e tecnologia para gestão de ativos.
-            Uma empresa do ecossistema Integrade.
           </p>
+          <p className="mt-3 text-sm">
+            <a href={SITE.marcaMae.url} className={`font-semibold ${link}`}>
+              Uma empresa Integrade
+            </a>
+          </p>
+          <RedesSociais className="mt-5" />
           <p className="mt-4 inline-flex rounded-full border border-slate-700 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#D9BFA3]">
             Desde {EMPRESA.fundacao} · Atendemos licitações
           </p>
@@ -229,6 +233,12 @@ function Footer() {
             <li>
               <NavLink to="/calculadora-depreciacao" className={link}>Calculadora de depreciação</NavLink>
             </li>
+            {/* O link do blog só aparece quando houver artigo publicado. */}
+            {postsPublicados().length > 0 ? (
+              <li>
+                <NavLink to="/blog/" className={link}>Blog</NavLink>
+              </li>
+            ) : null}
             <li>
               <NavLink to="/privacidade" className={link}>Política de privacidade</NavLink>
             </li>
@@ -267,48 +277,50 @@ function Footer() {
   );
 }
 
-function ScrollAndTitle() {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') window.scrollTo(0, 0);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const title = TITLES[location.pathname] || TITLES['/'];
-    if (typeof document !== 'undefined') document.title = title;
-  }, [location.pathname]);
-
-  return null;
+/* Layout do site: cabeçalho, rodapé e botão de WhatsApp. */
+function SiteLayout() {
+  return (
+    <div className="flex min-h-screen flex-col bg-white text-slate-900">
+      <Header />
+      <main id="conteudo" className="flex-1">
+        <SafeBoundary>
+          <Outlet />
+        </SafeBoundary>
+      </main>
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  );
 }
 
+/* Árvore de rotas — sem Router aqui. O navegador usa BrowserRouter
+   (main.jsx) e o pré-render usa StaticRouter (entry-server.jsx): os dois
+   renderizam exatamente esta mesma árvore. */
 export default function App() {
   return (
-    <HashRouter>
-      <div className="flex min-h-screen flex-col bg-white text-slate-900">
-        <ScrollAndTitle />
-        <Header />
-
-        <main id="conteudo" className="flex-1">
-          <SafeBoundary>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/sobre" element={<Sobre />} />
-              <Route path="/servicos" element={<Servicos />} />
-              <Route path="/solucoes" element={<Solucoes />} />
-              <Route path="/clientes" element={<Clientes />} />
-              <Route path="/tecnologias" element={<Tecnologias />} />
-              <Route path="/contato" element={<Contato />} />
-              <Route path="/privacidade" element={<Privacidade />} />
-              <Route path="/calculadora-depreciacao" element={<Calculadora />} />
-              <Route path="*" element={<Home />} />
-            </Routes>
-          </SafeBoundary>
-        </main>
-
-        <Footer />
-        <WhatsAppButton />
-      </div>
-    </HashRouter>
+    <>
+      <HeadManager />
+      <Routes>
+        <Route element={<SiteLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/sobre" element={<Sobre />} />
+          <Route path="/servicos" element={<Servicos />} />
+          <Route path="/solucoes" element={<Solucoes />} />
+          <Route path="/clientes" element={<Clientes />} />
+          <Route path="/tecnologias" element={<Tecnologias />} />
+          <Route path="/contato" element={<Contato />} />
+          <Route path="/privacidade" element={<Privacidade />} />
+          <Route path="/calculadora-depreciacao" element={<Calculadora />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+        <Route element={<LandingLayout />}>
+          {LANDINGS.map((l) => (
+            <Route key={l.caminho} path={l.caminho.replace(/\/$/, '')} element={<LandingPage landing={l} />} />
+          ))}
+        </Route>
+      </Routes>
+    </>
   );
 }

@@ -1,33 +1,35 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import App from './App.jsx';
 import { installAssetUrlGuard } from './lib/assetUrl.js';
+import { instalarMedicaoDeCliques } from './lib/track.js';
 
-/**
- * Ponto de entrada. Nenhum Router aqui de propósito: o roteador vive em
- * App.jsx (HashRouter). Dois routers aninhados derrubam a árvore inteira e
- * produzem tela branca — que foi exatamente o sintoma relatado.
- */
+/* Ponto de entrada no navegador.
 
-const mount =
-  document.getElementById('root') ||
-  document.getElementById('app') ||
-  document.getElementById('main');
+   O build pré-renderiza cada rota em HTML (scripts/prerender.mjs). Quando o
+   HTML já vem com o conteúdo, o React só "hidrata" (assume o que já está na
+   tela); em desenvolvimento, sem pré-render, ele monta do zero.
 
-let container = mount;
+   `basename` segue o `base` do Vite (BASE_PATH no build), para o site
+   funcionar também publicado em subcaminho. */
 
-if (!container) {
-  container = document.createElement('div');
-  container.id = 'root';
-  document.body.appendChild(container);
-}
+const base = import.meta.env.BASE_URL || '/';
+const basename = base.startsWith('/') ? base.replace(/\/$/, '') || '/' : '/';
 
-// Reescreve caminhos absolutos de assets para funcionar sob subcaminho.
+const container = document.getElementById('root');
+
 installAssetUrlGuard();
+instalarMedicaoDeCliques();
 
-createRoot(container).render(
+const arvore = (
   <React.StrictMode>
-    <App />
+    <BrowserRouter basename={basename}>
+      <App />
+    </BrowserRouter>
   </React.StrictMode>
 );
+
+if (container.firstElementChild) hydrateRoot(container, arvore);
+else createRoot(container).render(arvore);

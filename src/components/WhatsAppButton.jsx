@@ -1,21 +1,20 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
 import { whatsappComercial } from '../data/empresa.js'
+import { mensagemWhatsApp, resolverRota, WHATSAPP_PADRAO } from '../seo/meta.js'
+import { whatsappDaCategoria } from '../blog/categorias.js'
 
 /* Botão flutuante de WhatsApp — presente em todas as páginas.
-   A mensagem inicial muda conforme a página, para o comercial saber
-   de onde veio o contato. */
-const MENSAGENS = {
-  '/solucoes': 'Olá! Vi as soluções no site da Integrade, incluindo o Integrade One, e quero um orçamento.',
-  '/tecnologias': 'Olá! Quero conhecer as soluções de identificação de ativos (RFID, QR-Code e código de barras).',
-  '/calculadora-depreciacao': 'Olá! Usei a calculadora de depreciação e quero falar sobre o controle do meu patrimônio.',
-  '/contato': 'Olá! Quero falar com um especialista da Integrade.',
-}
-const PADRAO = 'Olá! Vim pelo site da Integrade e gostaria de falar sobre controle patrimonial.'
-
+   A mensagem inicial muda conforme a página (registro em src/seo/meta.js;
+   nos artigos, conforme a categoria), para o comercial saber de onde veio
+   o contato. */
 export default function WhatsAppButton() {
   const { pathname } = useLocation()
-  const href = whatsappComercial(MENSAGENS[pathname] || PADRAO)
+  const rota = resolverRota(pathname)
+  const href =
+    rota.tipo === 'post'
+      ? whatsappDaCategoria(rota.post.categoria)
+      : whatsappComercial(mensagemWhatsApp(pathname) || WHATSAPP_PADRAO)
 
   return (
     <a
@@ -23,6 +22,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar com a Integrade pelo WhatsApp"
+      data-origem="botao-flutuante"
       className="group fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-[0_10px_30px_-8px_rgba(0,0,0,0.45)] transition hover:bg-[#1ebe5b] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B4F8F] focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:px-5"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-6 w-6 shrink-0">

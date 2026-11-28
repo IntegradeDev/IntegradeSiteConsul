@@ -4,42 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#048ba8" />
-    <meta name="description" content="Integrade Consulting - Especialista em controle patrimonial, inventário, avaliações e soluções completas com RFID, QR-Code e Código de Barras." />
-    <title>Integrade Consulting | Controle Patrimonial, Inventário e Avaliações</title>
-
-    <link rel="canonical" href="https://integradeconsulting.com.br/" />
-
-    <!--
-      Identidade / Logotipos
-      - Marca em uso no site: Integrade Consulting (contexto 100% Consulting)
-      - Navbar e Footer (fundos escuros teal/slate): Logo_integrade_Consulting-Horizontal-branco.png
-      - Favicon / Apple touch icon: Icone integrade.png
-      - Partilha (og:image / twitter:image): Logo_integrade_Consulting-Horizontal.png
-      - Demais marcas (Integrade, Integrade Digital, Integrade Solutions): aplicar apenas quando o contexto o indicar
-    -->
     <link rel="icon" type="image/png" href="/images/Icone%20integrade.png" />
     <link rel="apple-touch-icon" href="/images/Icone%20integrade.png" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Integrade Consulting" />
-    <meta property="og:url" content="https://integradeconsulting.com.br/" />
-    <meta property="og:title" content="Integrade Consulting | Controle Patrimonial, Inventário e Avaliações" />
-    <meta property="og:description" content="Solução completa em controle patrimonial: plaquetas, equipamentos, inventário, avaliações, serviços contábeis e sistemas com RFID, QR-Code e Código de Barras." />
-    <meta property="og:image" content="https://integradeconsulting.com.br/images/Logo_integrade_Consulting-Horizontal.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Integrade Consulting" />
-    <meta property="og:locale" content="pt_BR" />
+    <!--
+      Endereços antigos com "#/" (ex.: /#/solucoes) eram as URLs do site
+      quando ele usava HashRouter. Este redirecionamento leva quem chega por
+      eles (favoritos, links antigos) ao endereço novo (/solucoes).
+    -->
+    <script>
+      (function () {
+        var h = window.location.hash;
+        if (h.indexOf('#/') === 0) window.location.replace(h.slice(1) || '/');
+      })();
+    </script>
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Integrade Consulting | Controle Patrimonial, Inventário e Avaliações" />
-    <meta name="twitter:description" content="Solução completa em controle patrimonial: plaquetas, equipamentos, inventário, avaliações, serviços contábeis e sistemas com RFID, QR-Code e Código de Barras." />
-    <meta name="twitter:image" content="https://integradeconsulting.com.br/images/Logo_integrade_Consulting-Horizontal.png" />
-    <meta name="twitter:image:alt" content="Integrade Consulting" />
+    <!--
+      Title, description, canonical, Open Graph, verificação do Google Search
+      Console e dados estruturados de cada rota são inseridos no lugar do
+      comentário abaixo pelo pré-render (src/seo/meta.js e src/site.config.js).
+    -->
+    <!--app-head-->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

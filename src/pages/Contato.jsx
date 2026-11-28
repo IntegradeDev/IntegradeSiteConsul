@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { EMPRESA, mailtoComercial, whatsappComercial } from '../data/empresa.js'
+import { track } from '../lib/track.js'
 
 /* Contato — mesmo padrão visual claro da Home e de Soluções.
    O formulário qualifica o lead (interesses + porte do parque) para o
@@ -103,6 +104,7 @@ export default function Contato() {
     ].join('\n')
     const foco = interesses.length ? ` [${interesses.join(' + ')}]` : ''
     const assunto = `Contato pelo site — ${form.empresa || form.nome}${foco}`
+    track('envio_formulario', { formulario: 'contato', interesses: interesses.join(', ') })
     window.location.href = `${mailtoComercial(assunto)}&body=${encodeURIComponent(corpo)}`
     setSent(true)
   }
@@ -337,7 +339,7 @@ export default function Contato() {
                   </button>
                   <p className="text-xs text-slate-500">
                     Usamos seus dados apenas para responder a esta solicitação. Veja a{' '}
-                    <a href="#/privacidade" className="underline hover:text-slate-700">política de privacidade</a>.
+                    <a href="/privacidade" className="underline hover:text-slate-700">política de privacidade</a>.
                   </p>
                 </form>
               )}

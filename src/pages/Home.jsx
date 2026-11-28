@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { track } from '../lib/track.js'
 import FaixaLogos from '../components/clientes/FaixaLogos.jsx'
 
 /* ────────────────────────────────────────────────────────────────────────────
@@ -16,9 +17,6 @@ const AZUL_CLARO = '#12507F'
 const BRONZE = '#B08968'
 const TINTA = '#0F172A'
 
-const SITE_TITLE = 'Controle Patrimonial e Avaliações | Integrade Consulting'
-const SITE_DESC =
-  'Controle patrimonial e avaliações de bens móveis e imóveis com a Integrade Consulting. Conheça o Integrade One, plataforma para gestão de ativos empresariais.'
 
 /* Evidências: manter vazio até existir material validado.
    Nada é inventado — com a lista vazia a seção não é renderizada. */
@@ -455,17 +453,7 @@ export default function Home() {
   const [status, setStatus] = useState('idle') // idle | error
   const [faqAberta, setFaqAberta] = useState(0)
 
-  useEffect(() => {
-    if (typeof document === 'undefined') return
-    document.title = SITE_TITLE
-    let meta = document.querySelector('meta[name="description"]')
-    if (!meta) {
-      meta = document.createElement('meta')
-      meta.setAttribute('name', 'description')
-      document.head.appendChild(meta)
-    }
-    meta.setAttribute('content', SITE_DESC)
-  }, [])
+  /* Title e description: src/seo/meta.js (pré-render + HeadManager). */
 
   const atualizar = (campo) => (evento) => {
     const { value } = evento.target
@@ -501,6 +489,7 @@ export default function Home() {
       if (campo && typeof campo.focus === 'function') campo.focus()
       return
     }
+    track('envio_formulario', { formulario: 'home', resultado: 'sem_integracao' })
     /* Sem integração de envio neste ambiente: estado de erro explícito.
        Não simular sucesso. */
     setStatus('error')
@@ -588,7 +577,7 @@ export default function Home() {
           <h2 id="titulo-clientes-home" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 sm:text-xs">
             Organizações que confiaram na Integrade
           </h2>
-          <a href="#/clientes" className="text-xs font-semibold hover:underline" style={{ color: AZUL }}>
+          <a href="/clientes" className="text-xs font-semibold hover:underline" style={{ color: AZUL }}>
             Ver todos os clientes e o mapa de atuação →
           </a>
         </div>
@@ -1102,7 +1091,7 @@ export default function Home() {
               <p className="max-w-sm text-[11px] leading-relaxed text-slate-500">
                 Solicitamos apenas as informações necessárias ao atendimento. Ao enviar, você concorda com o
                 tratamento desses dados para retorno do contato — veja a{' '}
-                <a href="#/privacidade" className="font-medium underline underline-offset-2" style={{ color: AZUL }}>
+                <a href="/privacidade" className="font-medium underline underline-offset-2" style={{ color: AZUL }}>
                   política de privacidade
                 </a>
                 .

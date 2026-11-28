@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EMPRESA, mailtoComercial } from '../data/empresa.js'
+import { CATEGORIAS, COMO_FUNCIONA, FAQ_CALCULADORA, FONTE_TAXAS } from '../data/calculadora.js'
+import { track } from '../lib/track.js'
 
 /* ────────────────────────────────────────────────────────────────────────────
    Calculadora de depreciação — ferramenta gratuita (isca para o Integrade One).
@@ -15,19 +17,14 @@ import { EMPRESA, mailtoComercial } from '../data/empresa.js'
 const AZUL = '#0B3B66'
 const BRONZE = '#B08968'
 
-const CATEGORIAS = [
-  { id: 'edificacoes', nome: 'Edificações', taxa: 4 },
-  { id: 'instalacoes', nome: 'Instalações', taxa: 10 },
-  { id: 'maquinas', nome: 'Máquinas e equipamentos', taxa: 10 },
-  { id: 'moveis', nome: 'Móveis e utensílios', taxa: 10 },
-  { id: 'computadores', nome: 'Computadores e periféricos', taxa: 20 },
-  { id: 'veiculos', nome: 'Veículos de passageiros', taxa: 20 },
-  { id: 'caminhoes', nome: 'Caminhões e veículos de carga', taxa: 25 },
-  { id: 'outro', nome: 'Outro (informar vida útil)', taxa: null },
-]
+/* Categorias e taxas (com fonte): src/data/calculadora.js */
 
 const brl = (v) =>
   (Number.isFinite(v) ? v : 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+/* Mês do build: o HTML pré-renderizado e a primeira renderização no navegador
+   precisam ser idênticos; o mês atual entra logo depois (useEffect). */
+const MES_BUILD = typeof __BUILD_MES__ !== 'undefined' ? __BUILD_MES__ : '2026-01'
 
 function hojeMes() {
   const d = new Date()
@@ -116,7 +113,18 @@ export default function Calculadora() {
   const [residualTxt, setResidualTxt] = useState('0,00')
   const [vidaTxt, setVidaTxt] = useState('10')
   const [inicio, setInicio] = useState('2022-01')
-  const [base, setBase] = useState(hojeMes())
+  const [base, setBase] = useState(MES_BUILD)
+  useEffect(() => {
+    setBase(hojeMes())
+  }, [])
+
+  /* Medição: registra a primeira interação real com a calculadora. */
+  const medido = useRef(false)
+  const medirUso = () => {
+    if (medido.current) return
+    medido.current = true
+    track('uso_calculadora', { categoria })
+  }
   const [mostrarTabela, setMostrarTabela] = useState(false)
 
   const cat = CATEGORIAS.find((c) => c.id === categoria)
@@ -192,6 +200,7 @@ export default function Calculadora() {
           <form
             className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-2"
             onSubmit={(e) => e.preventDefault()}
+            onChange={medirUso}
             aria-label="Dados do bem"
           >
             <h2 className="text-lg font-bold" style={{ color: AZUL }}>Dados do bem</h2>
@@ -354,6 +363,66 @@ export default function Calculadora() {
             da IN RFB nº 1.700/2017 (Anexo III). Ferramenta de simulação: não substitui laudo técnico
             nem a orientação do seu contador. Dúvidas: {EMPRESA.telefone} · {EMPRESA.email}.
           </p>
+        </div>
+      </section>
+
+      {/* COMO FUNCIONA */}
+      <section aria-labelledby="calc-como" className="border-t border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <h2 id="calc-como" className="text-2xl font-bold sm:text-3xl" style={{ color: AZUL }}>
+            Como funciona a calculadora
+          </h2>
+          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {COMO_FUNCIONA.map((p, i) => (
+              <li key={p.t} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <span className="text-sm font-bold" style={{ color: BRONZE }}>{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-2 text-base font-bold text-slate-900">{p.t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.d}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-12 max-w-3xl">
+            <h3 className="text-lg font-bold" style={{ color: AZUL }}>Taxas de referência usadas</h3>
+            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table className="w-full min-w-[420px] text-sm">
+                <caption className="px-4 pt-3 text-left text-xs text-slate-500">
+                  Fonte: {FONTE_TAXAS.nome}. {FONTE_TAXAS.nota}
+                </caption>
+                <thead className="text-left text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th scope="col" className="px-4 py-3">Categoria</th>
+                    <th scope="col" className="px-4 py-3 text-right">Taxa anual</th>
+                    <th scope="col" className="px-4 py-3 text-right">Vida útil</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 tabular-nums">
+                  {CATEGORIAS.filter((c) => c.taxa).map((c) => (
+                    <tr key={c.id}>
+                      <td className="px-4 py-2.5">{c.nome}</td>
+                      <td className="px-4 py-2.5 text-right">{c.taxa}%</td>
+                      <td className="px-4 py-2.5 text-right">{100 / c.taxa} anos</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ (dados estruturados FAQPage em src/seo/meta.js) */}
+      <section aria-labelledby="calc-faq" className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+        <h2 id="calc-faq" className="text-2xl font-bold sm:text-3xl" style={{ color: AZUL }}>
+          Perguntas frequentes
+        </h2>
+        <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200">
+          {FAQ_CALCULADORA.map((f) => (
+            <details key={f.q} className="p-5">
+              <summary className="cursor-pointer text-base font-semibold text-slate-900">{f.q}</summary>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
     </div>
