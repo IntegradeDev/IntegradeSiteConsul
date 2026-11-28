@@ -9,6 +9,7 @@ import { SITE } from './site.config.js';
 import WhatsAppButton from './components/WhatsAppButton.jsx';
 import RedesSociais from './components/RedesSociais.jsx';
 import HeadManager from './seo/HeadManager.jsx';
+import { Analytics } from '@vercel/analytics/react';
 import NotFound from './pages/NotFound.jsx';
 import BlogIndex from './pages/BlogIndex.jsx';
 import BlogPost from './pages/BlogPost.jsx';
@@ -300,6 +301,9 @@ export default function App() {
   return (
     <>
       <HeadManager />
+      {/* Vercel Web Analytics: pageviews automáticos. Só envia dados quando o
+          site está publicado na Vercel com Web Analytics ativado no projeto. */}
+      <Analytics mode={import.meta.env.DEV ? 'development' : 'production'} />
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />

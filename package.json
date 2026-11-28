@@ -11,6 +11,7 @@
     "build:spa": "vite build"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vitejs/plugin-react": "^4.2.1",
     "autoprefixer": "^10.4.19",
     "marked": "^14.1.4",

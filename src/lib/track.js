@@ -1,27 +1,40 @@
-/* Medição de eventos — pronto para uso, SEM ferramenta instalada.
+import { track as trackVercel } from '@vercel/analytics'
 
-   Eventos disparados pelo site:
+/* Medição de eventos — Vercel Web Analytics.
+
+   Pageviews: componente <Analytics /> em src/App.jsx (automático, inclusive
+   na navegação sem recarregar a página).
+
+   Eventos personalizados disparados pelo site:
      clique_whatsapp   — qualquer link wa.me / api.whatsapp.com
      clique_telefone   — qualquer link tel:
      clique_email      — qualquer link mailto:
      envio_formulario  — envio dos formulários (Contato, Home, landing pages)
      uso_calculadora   — primeira interação com a calculadora de depreciação
 
-   `track()` repassa o evento para a ferramenta que estiver carregada na
-   página (GA4/gtag, Google Tag Manager/dataLayer, Plausible ou Vercel
-   Analytics). Enquanto nenhuma estiver instalada, o evento só é emitido como
-   CustomEvent 'integrade:track' (e logado no console em desenvolvimento).
-   Instalar a ferramenta = adicionar o script dela; nada aqui precisa mudar. */
+   Atenção: na Vercel, eventos personalizados só são registrados nos planos
+   Pro e Enterprise; no plano Hobby só os pageviews aparecem.
+
+   Todo evento também é emitido como CustomEvent 'integrade:track' (útil para
+   testes ou para ligar outra ferramenta no futuro) e logado no console em
+   desenvolvimento. */
+
+/* A Vercel aceita só valores simples (texto, número, booleano, nulo). */
+function simplificar(dados) {
+  const saida = {}
+  Object.entries(dados).forEach(([k, v]) => {
+    if (v == null || typeof v === 'number' || typeof v === 'boolean') saida[k] = v ?? null
+    else saida[k] = String(v).slice(0, 255)
+  })
+  return saida
+}
 
 export function track(evento, dados = {}) {
   if (typeof window === 'undefined') return
-  const payload = { ...dados, pagina: window.location.pathname }
+  const payload = simplificar({ ...dados, pagina: window.location.pathname })
 
   try {
-    if (typeof window.gtag === 'function') window.gtag('event', evento, payload)
-    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: evento, ...payload })
-    if (typeof window.plausible === 'function') window.plausible(evento, { props: payload })
-    if (typeof window.va === 'function') window.va('event', { name: evento, data: payload })
+    trackVercel(evento, payload)
   } catch (e) {
     /* medição nunca pode quebrar a navegação */
   }
