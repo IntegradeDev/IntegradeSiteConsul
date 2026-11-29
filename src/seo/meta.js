@@ -158,8 +158,12 @@ export function headPara(pathname) {
 
   if (rota.tipo === 'post') {
     const { post } = rota
+    /* <title> curto: o Google corta por volta de 60 caracteres. A marca só
+       entra quando cabe. */
+    const curto = post.tituloSeo || post.titulo
+    const comMarca = `${curto} | Integrade Consulting`
     return base({
-      titulo: `${post.titulo} | Integrade Consulting`,
+      titulo: comMarca.length <= 65 ? comMarca : curto,
       descricao: post.descricao,
       caminho: post.caminho,
       tipo: 'article',

@@ -7,7 +7,8 @@ import { AUTOR_PADRAO } from './autores.js'
    O nome do arquivo (sem .md) é o slug da URL: /blog/<slug>/.
 
    Front matter esperado:
-     titulo, descricao, data (AAAA-MM-DD), atualizacao (AAAA-MM-DD),
+     titulo, titulo_seo (opcional: versão curta para o <title>, até ~60
+     caracteres), descricao (até ~155 caracteres), data (AAAA-MM-DD), atualizacao (AAAA-MM-DD),
      categoria (id de categorias.js), autor (id de autores.js),
      busca_principal (termo de busca principal), rascunho (true/false)
 
@@ -28,6 +29,7 @@ const TODOS = Object.entries(arquivos)
       slug,
       caminho: `/blog/${slug}/`,
       titulo: dados.titulo || slug,
+      tituloSeo: dados.titulo_seo || '',
       descricao: dados.descricao || '',
       data: dados.data || '',
       atualizacao: dados.atualizacao || dados.data || '',

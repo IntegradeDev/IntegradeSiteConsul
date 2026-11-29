@@ -94,6 +94,7 @@ export default function BlogIndex() {
                 <h2 className="text-xl font-bold sm:text-2xl" style={{ color: AZUL }}>
                   {cat.nome}
                 </h2>
+                {cat.descricao ? <p className="mt-1 text-sm text-slate-600">{cat.descricao}</p> : null}
                 <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {daCategoria.map((p) => (
                     <CartaoPost key={p.slug} post={p} />
