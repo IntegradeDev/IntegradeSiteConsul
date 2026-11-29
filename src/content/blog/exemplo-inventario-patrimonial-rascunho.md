@@ -4,7 +4,7 @@ descricao: "REVISAR — Artigo de exemplo, sem conteúdo real, para validar o mo
 data: "2026-11-27"
 atualizacao: "2026-11-27"
 categoria: "inventario-patrimonial"
-autor: "a-definir"
+autor: "equipe-integrade"
 busca_principal: "inventário patrimonial"
 rascunho: true
 ---
@@ -20,7 +20,7 @@ O bloco no topo do arquivo (front matter) define:
 - **titulo** e **descricao**: usados no título da página, na meta description e no compartilhamento;
 - **data** e **atualizacao**: datas de publicação e de revisão, no formato AAAA-MM-DD;
 - **categoria**: uma de `inventario-patrimonial`, `controle-patrimonial`, `avaliacao-normas` ou `setor-publico` — ela define o CTA do fim do artigo;
-- **autor**: o identificador cadastrado em `src/blog/autores.js`;
+- **autor**: o identificador cadastrado em `src/blog/autores.js` (padrão: `equipe-integrade`);
 - **busca_principal**: o termo de busca que o artigo quer responder;
 - **rascunho**: `true` mantém o artigo fora da listagem, do sitemap e do RSS.
 

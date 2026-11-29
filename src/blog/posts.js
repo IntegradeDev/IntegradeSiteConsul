@@ -1,6 +1,7 @@
 import { marked } from 'marked'
 import { lerFrontMatter } from './frontMatter.js'
 import { categoriaPorId } from './categorias.js'
+import { AUTOR_PADRAO } from './autores.js'
 
 /* Artigos do blog: um arquivo Markdown por artigo em src/content/blog/.
    O nome do arquivo (sem .md) é o slug da URL: /blog/<slug>/.
@@ -32,7 +33,7 @@ const TODOS = Object.entries(arquivos)
       atualizacao: dados.atualizacao || dados.data || '',
       categoria: dados.categoria || '',
       categoriaNome: categoriaPorId(dados.categoria)?.nome || '',
-      autor: dados.autor || '',
+      autor: dados.autor || AUTOR_PADRAO,
       buscaPrincipal: dados.busca_principal || '',
       rascunho: dados.rascunho === true,
       html: marked.parse(corpo, { async: false }),

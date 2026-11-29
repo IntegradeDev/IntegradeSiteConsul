@@ -18,11 +18,11 @@ function BlocoAutor({ autor }) {
       {definido && autor.foto ? (
         <img
           src={autor.foto}
-          alt={`Foto de ${autor.nome}`}
+          alt={autor.tipo === 'organizacao' ? '' : `Foto de ${autor.nome}`}
           width="64"
           height="64"
           loading="lazy"
-          className="h-16 w-16 shrink-0 rounded-full object-cover"
+          className={`h-16 w-16 shrink-0 rounded-full ${autor.tipo === 'organizacao' ? 'bg-white object-contain p-2 ring-1 ring-slate-200' : 'object-cover'}`}
         />
       ) : (
         <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xl font-bold text-slate-400">
@@ -35,7 +35,7 @@ function BlocoAutor({ autor }) {
           <>
             <p className="mt-1 font-bold text-slate-900">{autor.nome}</p>
             {autor.cargo ? <p className="text-sm text-slate-600">{autor.cargo}</p> : null}
-            {autor.registro ? <p className="text-sm text-slate-600">{autor.registro}</p> : null}
+            {autor.tipo === 'pessoa' && autor.registro ? <p className="text-sm text-slate-600">{autor.registro}</p> : null}
             {autor.bio ? <p className="mt-2 text-sm leading-relaxed text-slate-600">{autor.bio}</p> : null}
           </>
         ) : (

@@ -81,7 +81,7 @@ export function schemaFaq(faq) {
 }
 
 export function schemaArtigo(post, autor) {
-  const temAutor = autor && autor.nome
+  const temAutor = autor && autor.nome && autor.tipo === 'pessoa'
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
