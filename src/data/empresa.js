@@ -17,7 +17,14 @@ export const EMPRESA = {
     linha1: 'Av. Dr. Chucri Zaidan, 1649 — Conj. 242',
     linha2: 'Vila São Francisco — São Paulo/SP',
     cep: '04711-130',
+    /* Mesmos dados, separados para o schema.org (PostalAddress). */
+    logradouro: 'Av. Dr. Chucri Zaidan, 1649, Conj. 242',
+    bairro: 'Vila São Francisco',
+    cidade: 'São Paulo',
+    uf: 'SP',
+    pais: 'BR',
   },
+  telefoneInternacional: '+55-11-5081-5001',
   mapaHref:
     'https://www.google.com/maps/search/?api=1&query=Av.+Dr.+Chucri+Zaidan,+1649,+S%C3%A3o+Paulo,+SP,+04711-130',
 }

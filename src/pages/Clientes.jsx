@@ -23,7 +23,7 @@ import { DESTAQUES } from '../data/marcas.js';
  * omitidas para não gerar informação incorreta.
  */
 
-const SETORES = [
+export const SETORES = [
   {
     nome: 'Energia & Nuclear',
     clientes: [
@@ -190,10 +190,6 @@ function CelulaMarca({ nome, rotulo, area, logo }) {
 }
 
 export default function Clientes() {
-  useEffect(() => {
-    document.title = 'Clientes | Integrade Consulting';
-  }, []);
-
   const total = SETORES.reduce((soma, setor) => soma + setor.clientes.length, 0);
   const ufsAtendidas = new Set(LOCALIDADES.map((l) => l.uf)).size;
 
@@ -322,7 +318,7 @@ export default function Clientes() {
             sobre a plataforma Integrade One.
           </p>
           <a
-            href="#/contato"
+            href="/contato"
             className="mt-8 inline-flex items-center rounded-md bg-[#0B4F8F] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#093f72] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B4F8F] focus-visible:ring-offset-2"
           >
             Fale com um especialista

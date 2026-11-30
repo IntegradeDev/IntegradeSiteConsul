@@ -128,7 +128,7 @@ export default function MapaAtuacao() {
           onMouseLeave={() => setAtivo(null)}
         >
           <title id="mapa-titulo">
-            Mapa do Brasil destacando os {ufsAtendidas.length} estados onde a Integrade já realizou projetos
+            {`Mapa do Brasil destacando os ${ufsAtendidas.length} estados onde a Integrade já realizou projetos`}
           </title>
 
           <g>

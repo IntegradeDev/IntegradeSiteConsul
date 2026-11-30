@@ -2,20 +2,29 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * `base: './'` é OBRIGATÓRIO neste projeto.
+ * `base`
  *
- * O preview do Hub publica o build em `/demonstracao/<uuid>/` (subcaminho),
- * não na raiz do domínio. Com o base padrão (`/`), o Vite gera no index.html
- * referências absolutas do tipo `src="/assets/index-xxxx.js"`, que resolvem
- * para `https://hub.integrade.com.br/assets/...` -> 404 -> nenhum JavaScript
- * carrega -> TELA BRANCA (sintoma já relatado pelo cliente).
+ * Com o pré-render, cada rota vira um arquivo em uma pasta própria
+ * (dist/solucoes/index.html, dist/blog/index.html...). Com `base: './'` os
+ * assets sairiam relativos (`./assets/x.js`) e quebrariam nessas pastas
+ * (resolveriam para /solucoes/assets/x.js). Por isso o padrão agora é `/`.
  *
- * Com `base: './'`, os caminhos saem relativos (`./assets/index-xxxx.js`) e
- * funcionam tanto sob o subcaminho do preview quanto na raiz na Vercel.
+ * Para publicar em subcaminho (ex.: preview do Hub em /demonstracao/<uuid>/),
+ * gere o build com BASE_PATH=/demonstracao/<uuid>/ — o roteador usa o mesmo
+ * valor como basename.
  */
+const base = process.env.BASE_PATH || '/';
+
+const agora = new Date();
+const mesBuild = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}`;
+
 export default defineConfig({
-  base: './',
+  base,
   plugins: [react()],
+  define: {
+    // Mês do build: valor idêntico no pré-render e no navegador (calculadora).
+    __BUILD_MES__: JSON.stringify(mesBuild),
+  },
   server: {
     host: true,
   },
