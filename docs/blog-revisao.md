@@ -85,4 +85,46 @@ técnico com registro.
 
 1. **NBC TSP 07 → NBC TSP 37.** A NBC TSP 37 – Ativo Imobilizado (aprovada em 11/12/2025, DOU de 17/03/2026) revoga a NBC TSP 07 a partir de **01/01/2027**. O site cita a NBC TSP 07 em Soluções, na LP de setor público, nos dados estruturados e no texto de busca. Fontes: LegisWeb (Norma NBC/TSP nº 37 de 11/12/2025) e consulta pública do CFC (gov.br/participamaisbrasil/nbctsp37r1).
 2. **MCASP.** A edição vigente é a 11ª (Portarias de 18/12/2024).
-3. **"Reavaliação" na página Soluções** ("Valor justo, custo atribuído (deemed cost) e reavaliação"): a reavaliação espontânea de ativos deixou de ser permitida para as companhias com a Lei 11.638/2007, e o custo atribuído (ICPC 10) valeu só na adoção inicial, em 2010. Vale um contador da Integrade rever essa linha.
+3. **"Reavaliação" na página Soluções** ("Valor justo, custo atribuído (deemed cost) e reavaliação"): para **empresas**, a reavaliação espontânea deixou de ser permitida pela legislação societária (Lei 11.638/2007), e o custo atribuído (ICPC 10) valeu só na adoção inicial, em 2010. No **setor público** a reavaliação continua admitida (Lei 4.320, art. 106, § 3º; NBC TSP; MCASP). Sugestão: deixar claro que a reavaliação é para o setor público. Vale um contador da Integrade rever a linha.
+
+# Rodada 2 (29/11/2026) — artigos das lacunas da triagem
+
+Temas que nenhum artigo antigo cobria, escritos a partir de normas públicas
+conferidas nas fontes oficiais e do que já está no site. Nenhum dado novo
+sobre a empresa. Todos com `rascunho: true`.
+
+### 7. Inventário de fim de exercício: checklist do imobilizado para o fechamento
+`/blog/inventario-de-fim-de-exercicio/` · Inventário patrimonial · busca: "inventário de fim de exercício"
+
+- **Base**: CPC 27 (itens 43, 51, 55, 61), CPC 01 (item 9), Lei 4.320 (art. 96).
+- **Uso**: base da campanha de dezembro; leva à LP de fim de exercício.
+
+### 8. Custo atribuído (deemed cost) e ICPC 10: o que é e o que vale hoje
+`/blog/custo-atribuido-icpc-10/` · Depreciação e normas contábeis · busca: "custo atribuído"
+
+- **Base**: ICPC 10 (itens 21, 22, 33 a 38), lido no texto oficial; NBC TSP 37 (custo atribuído para bens sem custo).
+- **Mensagem central**: o custo atribuído valeu só na adoção inicial; a ICPC 10 segue útil pelo que exige do avaliador e do laudo de vida útil.
+
+### 9. Inventário anual de bens no setor público: Lei 4.320, NBC TSP e MCASP
+`/blog/inventario-anual-setor-publico/` · Setor público e regulados · busca: "inventário de bens públicos"
+
+- **Base**: Lei 4.320 (arts. 94 a 96 e 106); NBC TSP 07 → NBC TSP 37 (01/01/2027); MCASP 11ª ed.; IN SEDAP 205/1988, item 8.1 (Executivo federal); segregação de funções na comissão (TCU, Acórdãos 2.310/2007 e 1.836/2008, 2ª Câmara, citados em ofício do MGI de 2024); Decreto 12.785/2025 (revogou o Decreto 9.373/2018).
+- **Confirmar**: a classificação "ocioso, recuperável, antieconômico, irrecuperável" vinha do Decreto 9.373/2018, hoje revogado. Conferir se o Decreto 12.785/2025 mantém esses termos; o artigo usa a lista sem atribuir a uma norma.
+
+### 10. Termo de referência para contratar inventário patrimonial: o que incluir
+`/blog/termo-de-referencia-inventario-patrimonial/` · Setor público e regulados · busca: "termo de referência inventário patrimonial"
+
+- **Base**: Lei 14.133/2021, art. 6º, XX e XXIII (alíneas a a j); art. 18, I e § 1º; art. 40, § 1º (compras).
+- **Observação**: as sugestões práticas (dados por bem, entregáveis, medição) são orientações gerais, não exigências legais — o texto diferencia uma coisa da outra.
+
+### 11. Material permanente x material de consumo: como classificar
+`/blog/material-permanente-x-material-de-consumo/` · Setor público e regulados · busca: "material permanente e material de consumo"
+
+- **Base**: Lei 4.320, art. 15, § 2º; Portaria STN 448/2002, arts. 2º e 3º (sem revogação encontrada); comparação com CPC 27 e o limite fiscal de R$ 1.200.
+- **Confirmar**: os exemplos da tabela são ilustrativos. Conferir a redação do MCASP 11ª ed. sobre esses critérios (a checagem não leu o trecho).
+
+### 12. Controle patrimonial no setor elétrico: o que exige o MCPSE da ANEEL
+`/blog/controle-patrimonial-setor-eletrico/` · Setor público e regulados · busca: "controle patrimonial setor elétrico"
+
+- **Base**: REN ANEEL 674/2015 (MCPSE vigente, desde 01/01/2016); REN 605/2014 (MCSE); Consulta Pública ANEEL 039/2025 (revisão proposta, **ainda não aprovada**); definições de UC e UAR do glossário da ANEEL.
+- **Confirmar**: base de remuneração e indenização ao fim da concessão estão descritas de forma geral, sem citar norma. Os sites da ANEEL bloquearam parte da leitura (ODI/ODD ficaram de fora). Este é o artigo que mais pede leitura de alguém que conheça o setor.

@@ -40,3 +40,6 @@
 .artigo table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .artigo th, .artigo td { border: 1px solid #e2e8f0; padding: 0.55em 0.8em; text-align: left; }
 .artigo th { background: #f8fafc; }
+/* Checklists em Markdown (- [ ] item) */
+.artigo li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.4em; }
+.artigo li > input[type="checkbox"] { margin-right: 0.55em; accent-color: #0B3B66; transform: translateY(1px); }
